@@ -17,16 +17,21 @@ const sources = [
   'usecase-uc04',
   'usecase-uc05',
   'usecase-uc06',
-  'usecase-uc07',
-  'usecase-uc08',
-  'usecase-uc09',
-  'usecase-uc10',
+  'usecase-knowledge-management',
+  'usecase-uc13',
+  'usecase-uc14',
+  'usecase-uc15',
   'activity-uc04',
   'activity-uc05',
   'activity-uc06',
   'sequence-uc04',
   'sequence-uc05',
   'sequence-uc06',
+  ...['07', '08', '09', '10', '11', '12'].flatMap(id => [
+    'usecase-uc' + id,
+    'sequence-uc' + id,
+    'activity-uc' + id,
+  ]),
 ];
 mkdirSync(output, { recursive: true });
 

@@ -2,6 +2,10 @@
 % Giu dung hai cot L{32mm}, L{112mm} va header lap khi sang trang.
 \newcommand{\UseCaseSection}[3][45mm]{%
   \clearpage
+  \UseCaseHeading{#1}{#2}{#3}%
+}
+
+\newcommand{\UseCaseHeading}[3]{%
   \subsubsection{UC-#2 -- #3}\label{sec:uc#2}%
   \begin{figure}[H]
     \centering
@@ -14,6 +18,22 @@
 
 \newcommand{\UseCaseSpecificationStyle}{%
   \setlength{\LTpre}{4pt}%
+}
+
+\newenvironment{UseCaseSpecification}[2]{%
+  \UseCaseHeading{45mm}{#1}{#2}%
+  \UseCaseSpecificationStyle
+  \begin{longtable}{|L{32mm}|L{112mm}|}
+    \hline
+    \rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+    \endfirsthead
+    \hline
+    \rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+    \endhead
+    \endfoot
+    \endlastfoot
+}{%
+  \end{longtable}%
 }
 
 % Trang A4 danh rieng cho do thi day, giu nguyen kho anh vector.

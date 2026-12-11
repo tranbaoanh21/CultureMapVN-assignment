@@ -20,8 +20,7 @@
   ở trạng thái \texttt{PENDING} hoặc \texttt{IN\_REVIEW}.\\\hline
 \textbf{Hậu điều kiện} & \textbf{Phê duyệt.} Yêu cầu \texttt{APPROVED} liên kết với đúng một tri thức mới.
   Phiên bản đầu tiên đã công bố cùng các nguồn hợp lệ và trở thành phiên bản hiện hành.\\
- & \textbf{Từ chối.} Yêu cầu \texttt{REJECTED} có lý do. Kho tri thức công khai giữ nguyên.\\
- & \textbf{Thất bại.} Hệ thống bảo toàn dữ liệu và trạng thái trước thao tác thất bại.\\\hline
+ & \textbf{Từ chối.} Yêu cầu \texttt{REJECTED} có lý do. Kho tri thức công khai giữ nguyên. Hệ thống bảo toàn dữ liệu và trạng thái\\\hline
 \textbf{Luồng chính} & \textbf{1.} Admin mở hàng đợi đóng góp. Hệ thống kiểm tra quyền rồi hiển thị danh sách.\\
  & \textbf{2.} Admin chọn một yêu cầu \texttt{PENDING}. Hệ thống hiển thị đề xuất gốc,
   nguồn, minh chứng, ảnh và tri thức tương tự để đối chiếu.\\
@@ -51,8 +50,8 @@
   Với thao tác ghi thất bại, hệ thống hoàn tác giao dịch tương ứng.\\\hline
 \textbf{Yêu cầu liên quan} & FR-17--FR-20, FR-31--FR-34. NFR-05, NFR-07, NFR-08, NFR-11, NFR-13.
   BR-03, BR-05, BR-07--BR-12, BR-18--BR-23.\\\hline
-\textbf{Phụ thuộc} & UC-03 cung cấp đề xuất gốc. UC-07 dùng chung điều kiện công bố và quản lý nguồn.
-  UC-08 hiển thị kết quả cho người gửi. EERD tại Mục~\ref{sec:eerd} mô tả liên kết giữa đóng góp,
+\textbf{Phụ thuộc} & UC-03 cung cấp đề xuất gốc. UC-11 dùng chung điều kiện công bố và UC-12 dùng chung kho tư liệu.
+  UC-13 hiển thị kết quả cho người gửi. EERD tại Mục~\ref{sec:eerd} mô tả liên kết giữa đóng góp,
   người tiếp nhận, tri thức và phiên bản.\\\hline
 \end{longtable}
 \endgroup
