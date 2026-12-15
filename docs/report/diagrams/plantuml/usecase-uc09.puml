@@ -2,18 +2,20 @@
 !include culturemap-style.puml
 left to right direction
 skinparam nodesep 18
-skinparam ranksep 30
+skinparam ranksep 34
 
 actor "Quản trị viên" as Admin
 rectangle "CultureMap VN" {
   usecase "Lưu trữ tri thức\nUC-09" as Archive
-  usecase "Xác nhận lưu trữ" as Confirm
-  note bottom of Archive
-    PUBLISHED → ARCHIVED
-    Bảo toàn phiên bản và tư liệu.
-  end note
+  usecase "Kiểm tra quyền và trạng thái\nPUBLISHED của tri thức" as Validate
+  usecase "Hiển thị tri thức và yêu cầu\nxác nhận lưu trữ" as Confirm
+  usecase "Chuyển sang ARCHIVED,\nghi thời điểm và nhật ký" as SetArchived
+  usecase "Hủy yêu cầu và giữ\nnguyên trạng thái" as Cancel
 }
 
-Admin --> Archive
+Admin -- Archive
+Archive ..> Validate : <<include>>
 Archive ..> Confirm : <<include>>
+Confirm <.. SetArchived : <<extend>>\n[Admin xác nhận]
+Confirm <.. Cancel : <<extend>>\n[AF-01 · Admin hủy]
 @enduml

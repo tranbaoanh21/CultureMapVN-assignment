@@ -9799,7 +9799,7 @@
             <mxGeometry height="86" width="317.9659214285714" x="242.9009285714285" y="6570.299999999999" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-15: Lưu tri thức" plantUmlId="title_173" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-15: Lưu tri thức" id="lVpnyWo6vXq1mFdZZbIZ-225">
+        <UserObject label="UC-15: Quản lý danh mục tri thức yêu thích" plantUmlId="title_173" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-15: Quản lý danh mục tri thức yêu thích" id="lVpnyWo6vXq1mFdZZbIZ-225">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;" vertex="1">
             <mxGeometry height="24" width="148.04240000000001" x="131.19978928571425" y="2800" as="geometry" />
           </mxCell>
@@ -11554,7 +11554,7 @@
             <mxGeometry height="22" width="22" x="1226" y="5420" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-15: Lưu tri thức" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-15: Lưu tri thức" id="Sgm0ruZisUAtxKw71osB-142">
+        <UserObject label="UC-15: Quản lý danh mục tri thức yêu thích" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-15: Quản lý danh mục tri thức yêu thích" id="Sgm0ruZisUAtxKw71osB-142">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;fontColor=#000000;" vertex="1">
             <mxGeometry height="31" width="2202" x="985" y="1524" as="geometry" />
           </mxCell>

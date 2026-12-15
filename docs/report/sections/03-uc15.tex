@@ -17,13 +17,14 @@
 \textbf{Mục tiêu} & Cho phép thành viên lưu lại các tri thức quan tâm trong quá trình khám phá, xem danh sách tri thức đã
   lưu và bỏ lưu khi không còn nhu cầu. Bảo đảm thành viên có thể truy cập lại nội dung công khai hiện hành
   của tri thức mà không cần thực hiện lại quá trình tìm kiếm.\\\hline
-\textbf{Kích hoạt} & Thành viên đang khám phá hoặc xem chi tiết một tri thức và muốn lưu lại để thuận tiện truy cập sau này.\\\hline
+\textbf{Kích hoạt} & Thành viên chọn lưu hoặc bỏ lưu trên trang chi tiết, hoặc mở danh sách tri thức đã lưu.\\\hline
 \textbf{Tiền điều kiện} & \textbf{1.} Thành viên đã đăng nhập và có phiên làm việc hợp lệ.\\
  & \textbf{2.} Tài khoản thành viên đang ở trạng thái \texttt{ACTIVE}.\\
  & \textbf{3.} Đối với thao tác lưu mới, tri thức được chọn phải tồn tại và đáp ứng điều kiện hiển thị công
   khai.\\\hline
 \textbf{Hậu điều kiện} & \textbf{Thành công:} Liên kết lưu giữa thành viên và tri thức được tạo hoặc loại bỏ tương ứng với thao
-  tác của thành viên. Danh sách tri thức đã lưu được cập nhật. Mỗi cặp thành viên–tri thức có tối đa một
+  tác của thành viên. Khi thành viên mở danh sách, hệ thống hiển thị các mục đã lưu của tài khoản.
+  Mỗi cặp thành viên–tri thức có tối đa một
   liên kết lưu. Nội dung và trạng thái nghiệp vụ của tri thức không bị thay đổi.\\
  & \textbf{Thất bại:} Danh sách tri thức đã lưu và dữ liệu hợp lệ trước đó không bị thay đổi bởi thao tác
   thất bại. Hệ thống thông báo nguyên nhân và cho phép thành viên thực hiện lại thao tác nếu phù hợp.\\\hline
@@ -77,4 +78,4 @@
 \end{longtable}
 \endgroup
 
-\UseCaseInteractionDiagrams{15}{Lưu tri thức yêu thích}
+\UseCaseInteractionDiagrams{15}{Quản lý danh mục tri thức yêu thích}

@@ -58,6 +58,8 @@ Sơ đồ tổng quan dùng hai tệp PlantUML `chapter3-usecases*.puml`.
 Các hình trạng thái được lưu trong [`assets/chapter3/`](../assets/chapter3/).
 Mục 3.6 trình bày ba sơ đồ của từng use case từ UC-01 đến UC-15. Chương 4
 liên kết tới từng sơ đồ tuần tự trong Chương 3.
+Sơ đồ tổng quan quản trị gom UC-07–12 vào nhóm Quản lý kho tri thức và nguồn tham khảo.
+Hình EERD v2 nằm trong [tài nguyên Chương 4](../assets/chapter4/culturemap-eerd.jpg).
 
 ## Sơ đồ UC-01 đến UC-03
 
@@ -89,9 +91,10 @@ cho Quản trị viên và Hệ thống.
 ## Sơ đồ UC-13 đến UC-15
 
 [`drawio/knowledge-management-uc13-15.drawio`](drawio/knowledge-management-uc13-15.drawio)
-chứa sơ đồ tương tác của UC-13 đến UC-15 và cặp sơ đồ quản lý kho tri thức
-tổng hợp từ bản báo cáo trước. Sơ đồ hoạt động UC-15 thể hiện EF-02 khi
-tri thức không còn khả dụng và EF-03 khi truy xuất dữ liệu thất bại.
+chứa hai tab tuần tự và hoạt động cho mỗi UC từ UC-13 đến UC-15. Hai tab
+`seq-knowledge-management` và `activity-knowledge-management` lưu các sơ đồ
+tổng hợp của bản trước để đối chiếu. Bộ sơ đồ đang dùng cho UC-07–12 được
+dựng từ PlantUML theo hướng dẫn ở trên.
 
 Khi thay đổi sơ đồ, xuất từng tab thành một PDF vector bằng Draw.io Desktop.
 [Tài liệu CLI Draw.io](https://github.com/jgraph/drawio/wiki/Desktop-App#command-line-interface)

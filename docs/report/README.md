@@ -10,9 +10,12 @@ Nguồn XeLaTeX của báo cáo môn CO3013, lớp L01.
 - Chương 2 trình bày cơ sở lý thuyết và khảo sát bốn hệ thống liên quan.
 - Chương 3 trình bày yêu cầu, vòng đời trạng thái và danh sách 15 use case.
   Mỗi use case có bảng đặc tả, sơ đồ use case, sơ đồ tuần tự và sơ đồ hoạt động.
-- Mục 4.3 trình bày yêu cầu lưu trữ, EERD v2, `AuditLog` và các ràng buộc toàn vẹn.
+- Mục 4.1–4.2 trình bày kiến trúc web ba tầng, NestJS modular monolith và
+  bộ công nghệ. Mục 4.4 mô tả trách nhiệm và cách phối hợp giữa các mô-đun.
+- Mục 4.3 trình bày yêu cầu lưu trữ và EERD v2 ở mức khái niệm. Ánh xạ quan hệ
+  (4.3.4), chuẩn hóa và ràng buộc ở mức bảng (4.3.5) thuộc bước thiết kế tiếp theo.
 - Mục 4.5 liên kết đến 15 sơ đồ tuần tự ở Chương 3.
-- Chương 5 xác định phạm vi hỏi đáp bằng RAG và thử nghiệm fine-tuning quy mô nhỏ.
+- Chương 5 mô tả phạm vi hỏi đáp bằng RAG và hướng thử nghiệm fine-tuning quy mô nhỏ.
 
 ## Tệp theo nhóm use case
 

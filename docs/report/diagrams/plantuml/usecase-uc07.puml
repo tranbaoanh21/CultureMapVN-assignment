@@ -2,16 +2,22 @@
 !include culturemap-style.puml
 left to right direction
 skinparam nodesep 18
-skinparam ranksep 30
+skinparam ranksep 34
 
 actor "Quản trị viên" as Admin
 rectangle "CultureMap VN" {
   usecase "Tạo tri thức mới\nUC-07" as Create
-  usecase "Lưu phiên bản đầu tiên\nở trạng thái DRAFT" as Draft
+  usecase "Nhập nội dung, địa phương\nvà danh mục chính" as Describe
+  usecase "Kiểm tra quyền quản trị\nvà dữ liệu bản nháp" as Validate
+  usecase "Lưu tri thức và bản đầu\nở DRAFT, ghi nhật ký" as Draft
+  usecase "Gắn tư liệu tham khảo\nvào bản nháp" as LinkSource
   usecase "Bổ sung tư liệu mới" as AddSource
 }
 
-Admin --> Create
+Admin -- Create
+Create ..> Describe : <<include>>
+Create ..> Validate : <<include>>
 Create ..> Draft : <<include>>
-AddSource ..> Create : <<extend>>\n[AF-01 · Thiếu tư liệu]
+Create <.. LinkSource : <<extend>>\n[Cần gắn tư liệu]
+LinkSource <.. AddSource : <<extend>>\n[AF-01 · Kho thiếu tư liệu]
 @enduml

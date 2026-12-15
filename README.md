@@ -15,10 +15,21 @@ The course project covers public discovery and a review workflow for contributio
 | Role | Access |
 | --- | --- |
 | Guest | Explore the map, browse categories, and read published articles and their references without signing in. |
-| Member | Use the public features, submit contributions and reports, and follow the status of their own requests. |
+| Member | Use the public features, submit contributions and reports, and follow the status of their own requests. Managing bookmarked articles is specified as an extension. |
 | Administrator | Manage articles, sources, and members' account status. Review submissions, publish content, and maintain version history. |
 
-The full specification covers ten use cases, including article bookmarks as an extension to the core workflows.
+The report specifies 15 use cases.
+
+| Use cases | Scope |
+| --- | --- |
+| UC-01–02 | Explore by province and category, then read an article and its references. |
+| UC-03–06 | Submit a contribution or correction report and review it before publication. |
+| UC-07–12 | Create, edit, and archive articles. Draft and publish revisions and maintain reference material. |
+| UC-13–15 | Track submissions, administer member accounts, and manage bookmarks. |
+
+## System design
+
+The report specifies a three-tier web architecture. A React and TypeScript client built with Vite calls a NestJS REST API organized as a modular monolith. PostgreSQL stores application data, with Prisma ORM for data access. The conceptual database design (EERD v2) covers accounts, locations, categories, articles, revisions, references, submissions, and audit logs. Relational mapping and database migrations are pending.
 
 ## AI component
 
@@ -29,7 +40,7 @@ The full specification covers ten use cases, including article bookmarks as an e
 
 | Document | Contents |
 | --- | --- |
-| [Project report (PDF)](docs/report/culturemap-vn-report-outline.pdf) | Project scope, requirements, business rules, ten use-case specifications, database design, and the AI plan. |
+| [Project report (PDF)](docs/report/culturemap-vn-report-outline.pdf) | Requirements, business rules, 15 use-case specifications and diagrams, architecture, EERD, and the AI plan. |
 | [Product specification](docs/CULTURE_PLATFORM_SYSTEM_SPEC.md) | System overview, user roles, and functional scope. |
 | [Report source and build instructions](docs/report/README.md) | XeLaTeX sources, chapter structure, and links to the use-case files. |
 | [Editable diagrams](docs/report/diagrams/README.md) | PlantUML and Draw.io sources and export instructions. |

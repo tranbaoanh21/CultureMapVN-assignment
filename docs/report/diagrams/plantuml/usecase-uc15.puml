@@ -7,17 +7,18 @@ skinparam ranksep 39
 actor "Thành viên" as Member
 
 rectangle "CultureMap VN" {
-  usecase "Xem chi tiết tri thức\nvà nguồn tham khảo\nUC-02" as Read
-  usecase "Lưu tri thức yêu thích\nUC-15" as Save
-  usecase "Kiểm tra quyền, điều kiện công khai\nvà liên kết lưu hiện có" as Check
+  usecase "Quản lý danh mục\ntri thức yêu thích\nUC-15" as Manage
+  usecase "Kiểm tra quyền và\ntrạng thái tài khoản" as CheckAccess
+  usecase "Lưu tri thức" as Save
+  usecase "Kiểm tra điều kiện công khai\nvà liên kết lưu hiện có" as CheckArticle
   usecase "Xem danh sách\ntri thức đã lưu" as List
   usecase "Bỏ lưu tri thức" as Unsave
 }
 
-Member --> Save
-Member --> List
-Save ..> Read : <<extend>>\n[Chọn lưu]
-Save ..> Check : <<include>>
-Unsave ..> Read : <<extend>>\n[Chọn bỏ lưu ở trang chi tiết]
-List <.. Unsave : <<extend>>\n[Chọn bỏ lưu từ danh sách]
+Member --> Manage
+Manage ..> CheckAccess : <<include>>
+Manage <.. Save : <<extend>>\n[Chọn lưu]
+Manage <.. List : <<extend>>\n[Mở danh sách đã lưu]
+Manage <.. Unsave : <<extend>>\n[Chọn bỏ lưu]
+Save ..> CheckArticle : <<include>>
 @enduml

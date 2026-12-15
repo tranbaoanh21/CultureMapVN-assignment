@@ -2,18 +2,24 @@
 !include culturemap-style.puml
 left to right direction
 skinparam nodesep 18
-skinparam ranksep 30
+skinparam ranksep 34
 
 actor "Quản trị viên" as Admin
 rectangle "CultureMap VN" {
   usecase "Cập nhật tư liệu\ntham khảo\nUC-12" as UpdateSource
-  usecase "Đối chiếu nguồn của\nphiên bản đã công bố" as CheckUsage
-  note bottom of UpdateSource
-    Bảo toàn thông tin nguồn
-    tại thời điểm công bố.
-  end note
+  usecase "Kiểm tra quyền và mở\ntư liệu trong kho" as OpenSource
+  usecase "Chỉnh thông tin\nphù hợp loại tư liệu" as EditFields
+  usecase "Kiểm tra dữ liệu và tra\nphiên bản đã dùng tư liệu" as CheckUsage
+  usecase "Lưu thông tin tư liệu\nvà ghi nhật ký" as SaveSource
+  usecase "Bảo toàn thông tin nguồn\ntại thời điểm công bố" as PreserveSource
+  usecase "Quay lại biểu mẫu\nđể chọn tư liệu" as ReturnToDraft
 }
 
-Admin --> UpdateSource
+Admin -- UpdateSource
+UpdateSource ..> OpenSource : <<include>>
+UpdateSource ..> EditFields : <<include>>
 UpdateSource ..> CheckUsage : <<include>>
+UpdateSource ..> SaveSource : <<include>>
+SaveSource <.. PreserveSource : <<extend>>\n[Tư liệu đã dùng\ntrong bản công bố]
+UpdateSource <.. ReturnToDraft : <<extend>>\n[AF-01 · Mở từ bản nháp]
 @enduml

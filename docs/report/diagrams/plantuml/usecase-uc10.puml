@@ -2,18 +2,24 @@
 !include culturemap-style.puml
 left to right direction
 skinparam nodesep 18
-skinparam ranksep 30
+skinparam ranksep 34
 
 actor "Quản trị viên" as Admin
 rectangle "CultureMap VN" {
   usecase "Biên soạn phiên bản\ntri thức\nUC-10" as Compose
-  usecase "Tạo bản nháp từ\nphiên bản hiện hành" as NewDraft
-  note bottom of Compose
-    AF-01: Mở bản nháp đã có
-    để tiếp tục qua UC-08.
-  end note
+  usecase "Kiểm tra quyền và tải\nphiên bản công khai hiện hành" as LoadCurrent
+  usecase "Tạo bản nháp mới từ\nphiên bản hiện hành" as NewDraft
+  usecase "Ghi nội dung sửa,\ntư liệu và lý do thay đổi" as Describe
+  usecase "Đối chiếu bản cơ sở\nvà cấp số phiên bản" as Validate
+  usecase "Lưu bản DRAFT\nvà ghi nhật ký" as SaveDraft
+  usecase "Chỉnh sửa tri thức\nUC-08" as Edit
 }
 
-Admin --> Compose
-Compose ..> NewDraft : <<include>>
+Admin -- Compose
+Compose ..> LoadCurrent : <<include>>
+Compose <.. NewDraft : <<extend>>\n[Admin chọn lưu bản nháp mới]
+Compose <.. Edit : <<extend>>\n[AF-01 · Mở lại bản nháp đã có]
+NewDraft ..> Describe : <<include>>
+NewDraft ..> Validate : <<include>>
+NewDraft ..> SaveDraft : <<include>>
 @enduml

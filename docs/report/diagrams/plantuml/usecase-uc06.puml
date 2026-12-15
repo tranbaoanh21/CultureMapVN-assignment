@@ -18,14 +18,14 @@ rectangle "CultureMap VN" {
   usecase "Đối chiếu minh chứng,\nnguồn và các phiên bản" as Check
   usecase "Đặt phiên bản hiện hành\nvà ghi RESOLVED" as Commit
 }
-Admin --> Queue
 Admin --> Review
 
 Review ..> Check : <<include>>
 Resolve ..> Commit : <<include>>
-Receive ..> Review : <<extend>>\n[PENDING]
-Accept ..> Review : <<extend>>\n[IN_REVIEW, có căn cứ]
-Reject ..> Review : <<extend>>\n[IN_REVIEW, thiếu căn cứ]
-Draft ..> Review : <<extend>>\n[ACCEPTED]
-Resolve ..> Review : <<extend>>\n[ACCEPTED, đủ\nđiều kiện công bố]
+Review <.. Queue : <<extend>>\n[Tìm hoặc lọc báo cáo]
+Review <.. Receive : <<extend>>\n[PENDING]
+Review <.. Accept : <<extend>>\n[IN_REVIEW, có căn cứ]
+Review <.. Reject : <<extend>>\n[IN_REVIEW, thiếu căn cứ]
+Review <.. Draft : <<extend>>\n[ACCEPTED]
+Review <.. Resolve : <<extend>>\n[ACCEPTED, đủ\nđiều kiện công bố]
 @enduml

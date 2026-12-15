@@ -2,16 +2,22 @@
 !include culturemap-style.puml
 left to right direction
 skinparam nodesep 18
-skinparam ranksep 30
+skinparam ranksep 34
 
 actor "Quản trị viên" as Admin
 rectangle "CultureMap VN" {
   usecase "Công bố phiên bản\ntri thức\nUC-11" as Publish
-  usecase "Rà soát nội dung\nvà nguồn tham khảo" as Review
-  usecase "Đặt bản vừa công bố\nlàm phiên bản hiện hành" as SetCurrent
+  usecase "Đối chiếu dữ kiện, nguồn,\nxuất xứ ảnh và trùng lặp" as Review
+  usecase "Kiểm tra quyền, trạng thái nháp\nvà điều kiện công bố" as Validate
+  usecase "Công bố bản nháp, đặt bản\nhiện hành và ghi nhật ký" as SetCurrent
+  usecase "Chuyển tri thức\nsang PUBLISHED" as FirstPublication
+  usecase "Giữ phiên bản trước cùng\nnguồn và hình ảnh" as PreserveHistory
 }
 
-Admin --> Publish
+Admin -- Publish
 Publish ..> Review : <<include>>
+Publish ..> Validate : <<include>>
 Publish ..> SetCurrent : <<include>>
+SetCurrent <.. FirstPublication : <<extend>>\n[Lần công bố đầu]
+SetCurrent <.. PreserveHistory : <<extend>>\n[AF-01 · Công bố bản sửa]
 @enduml

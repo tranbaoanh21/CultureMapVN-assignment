@@ -16,7 +16,7 @@ xử lý yêu cầu và quản lý kho nội dung. Quyền kiểm chứng thuộ
 \rowcolor{gray!15}\textbf{Tác nhân} & \textbf{Nhóm chức năng}\\\hline
 \endhead
 \endfoot
-Khách vãng lai (Guest) & Xem bản đồ, chọn hoặc tìm tỉnh/thành, duyệt danh mục, tìm kiếm và đọc tri thức cùng nguồn tham khảo.\\\hline
+Khách vãng lai (Guest) & Xem bản đồ, chọn hoặc tìm tỉnh/thành, duyệt danh mục và đọc tri thức cùng nguồn tham khảo.\\\hline
 Thành viên (Member) & Có quyền khám phá như khách vãng lai, tạo yêu cầu đóng góp tri thức mới, báo cáo thông tin sai hoặc lỗi thời và theo dõi yêu cầu đã gửi.\\\hline
 Quản trị viên (Admin) & Quản lý dữ liệu tri thức và nguồn ban đầu, phê duyệt hoặc từ chối đóng góp, xử lý báo cáo, quản lý phiên bản và nhật ký thay đổi.\\\hline
 \end{longtable}
@@ -81,9 +81,10 @@ cáo không tự động sửa hoặc ẩn tri thức.
 \subsubsection{Chức năng ngoài phạm vi hiện thực bắt buộc}
 Đặt tour, đặt vé, thanh toán, chỉ đường, mạng xã hội, nhắn tin cá nhân và
 đánh giá sao cho địa điểm nằm ngoài phạm vi. Quyền công bố và sửa dữ liệu
-chính thức thuộc quản trị viên. Việc hiện thực lưu yêu thích, đề xuất cá
-nhân hóa, hỏi đáp RAG, fine-tuning và lập kế hoạch trải nghiệm được xem xét
-riêng theo phạm vi và nguồn lực của nhóm.
+chính thức thuộc quản trị viên. Tìm bài theo tiêu đề hoặc từ khóa (FR-06),
+lưu tri thức yêu thích (UC-15), đề xuất cá nhân hóa và lập kế hoạch trải
+nghiệm là các phần mở rộng. Hỏi đáp RAG và thử nghiệm fine-tuning quy mô
+nhỏ được trình bày riêng tại Chương~\ref{sec:ai}.
 
 \subsection{Yêu cầu chức năng (FR)}
 Mã FR liên kết hành vi của hệ thống với use case, thiết kế dữ liệu và ca kiểm thử.
@@ -105,7 +106,7 @@ FR-02 & Người dùng có thể chọn tỉnh/thành trực tiếp trên bản 
 FR-03 & Người dùng có thể tìm tỉnh/thành theo tên, hỗ trợ tìm kiếm không dấu và hiển thị các kết quả phù hợp.\\\hline
 FR-04 & Sau khi chọn một tỉnh/thành có dữ liệu, hệ thống hiển thị các danh mục tri thức đang được công bố tại tỉnh/thành đó.\\\hline
 FR-05 & Hệ thống cho phép xem và lọc danh sách tri thức đang công bố theo tỉnh/thành và danh mục đã chọn.\\\hline
-FR-06 & Hệ thống cho phép tìm kiếm tri thức đã công bố theo tiêu đề hoặc từ khóa; có thể kết hợp với bộ lọc địa phương và danh mục.\\\hline
+FR-06 & Phần mở rộng cho phép tìm kiếm tri thức đã công bố theo tiêu đề hoặc từ khóa, kết hợp với bộ lọc địa phương và danh mục.\\\hline
 FR-07 & Hệ thống hiển thị thông báo tương ứng khi địa phương chưa hỗ trợ, danh mục không có nội dung hoặc thao tác tìm kiếm không có kết quả.\\\hline
 FR-08 & Người dùng có thể xem chi tiết một tri thức gồm tiêu đề, tóm tắt, nội dung, thông tin đặc thù theo danh mục, hình ảnh, vị trí nếu có và thời điểm cập nhật.\\\hline
 FR-09 & Người dùng có thể xem thông tin nhận diện các nguồn hỗ trợ phiên bản tri thức đang đọc và mở URL đối với nguồn trực tuyến có đường dẫn được công bố.\\\hline
@@ -122,7 +123,7 @@ FR-09 & Người dùng có thể xem thông tin nhận diện các nguồn hỗ 
 \rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
 \endhead
 \endfoot
-FR-10 & Hệ thống hỗ trợ đăng ký tài khoản, đăng nhập, đăng xuất và xác thực phiên làm việc cho thành viên, quản trị viên.\\\hline
+FR-10 & Người dùng có thể đăng ký tài khoản thành viên. Thành viên và quản trị viên có thể đăng nhập, đăng xuất và được xác thực phiên theo vai trò đã cấp.\\\hline
 FR-11 & Thành viên đã xác thực có thể tạo yêu cầu đóng góp với địa phương, danh mục, tiêu đề, nội dung và ít nhất một nguồn hoặc minh chứng.\\\hline
 FR-12 & Hệ thống cho phép đính kèm tối đa 5 ảnh JPEG/PNG/WebP, mỗi ảnh không quá 5 MB, kèm thông tin xuất xứ khi đóng góp; các giới hạn tương tự áp dụng cho ảnh minh chứng báo cáo.\\\hline
 FR-13 & Khi gửi đóng góp, hệ thống kiểm tra trường bắt buộc, nguồn/minh chứng và tệp đính kèm; dữ liệu sai phải trả thông báo cụ thể và giữ biểu mẫu để chỉnh sửa; dữ liệu hợp lệ tạo yêu cầu PENDING.\\\hline
@@ -208,7 +209,7 @@ BR xác định điều kiện hệ thống phải bảo đảm trong mỗi nghi
 \endfoot
 BR-01 & Khách vãng lai, thành viên có thể khám phá nội dung công khai mà không bắt buộc đăng nhập.\\\hline
 BR-02 & Chỉ tri thức ở trạng thái PUBLISHED và có một phiên bản công khai hợp lệ mới được trả về qua các chức năng khám phá.\\\hline
-BR-03 & Mỗi tri thức phải gắn với đúng một địa phương chính và một danh mục chính để phân loại, tìm kiếm và điều hướng.\\\hline
+BR-03 & Mỗi phiên bản tri thức ghi nhận đúng một địa phương chính và một danh mục chính. Luồng khám phá phân loại bài theo phiên bản công khai hiện hành.\\\hline
 BR-04 & Địa phương chưa được cấu hình hỗ trợ không được hiển thị nội dung chưa kiểm chứng như tri thức chính thức.\\\hline
 BR-05 & Nguồn tham khảo phải có thông tin nhận diện đủ để đối chiếu. Nếu là nguồn trực tuyến, URL phải đúng định dạng HTTP/HTTPS và được Admin đối chiếu khả năng truy cập cùng nội dung trước khi dùng để công bố; nguồn in không bắt buộc có URL.\\\hline
 \end{longtable}
@@ -375,6 +376,9 @@ NFR-14 & Quyền riêng tư & Member chỉ xem được các yêu cầu riêng c
 \label{sec:usecases}
 \subsubsection{Danh sách use case và sơ đồ tổng quan}
 
+Bảng dưới đây liệt kê 15 use case và các yêu cầu nghiệp vụ tương ứng.
+Đăng ký, đăng nhập và đăng xuất được đặc tả tại FR-10 và dùng chung trong các luồng cần xác thực.
+
 \begin{longtable}{|L{17mm}|L{64mm}|L{30mm}|L{23mm}|}
 \caption{Danh sách use case}\label{tab:chapter3-usecases}\\\hline
 \rowcolor{gray!15}\textbf{Mã} & \textbf{Use case} & \textbf{Tác nhân} & \textbf{FR liên quan}\\\hline
@@ -389,8 +393,8 @@ UC-01 & Tìm kiếm và khám phá tri thức theo địa phương, danh mục &
 UC-02 & Xem chi tiết tri thức và nguồn tham khảo & Guest, Member & 08--09\\\hline
 UC-03 & Gửi yêu cầu đóng góp tri thức mới & Member & 11--13\\\hline
 UC-04 & Báo cáo tri thức sai hoặc lỗi thời & Member & 12, 14--15\\\hline
-UC-05 & Kiểm chứng và xử lý đóng góp tri thức mới & Admin & 17--20, 32--34\\\hline
-UC-06 & Kiểm chứng và xử lý báo cáo sai lệch & Admin & 17, 21--25, 32--34\\\hline
+UC-05 & Kiểm chứng và xử lý đóng góp tri thức mới & Admin & 17--20, 31--34\\\hline
+UC-06 & Kiểm chứng và xử lý báo cáo sai lệch & Admin & 17, 21--25, 31--34\\\hline
 UC-07 & Tạo tri thức mới & Admin & 26, 29, 31, 34\\\hline
 UC-08 & Chỉnh sửa tri thức & Admin & 27, 29, 31, 34\\\hline
 UC-09 & Lưu trữ tri thức & Admin & 28, 31, 32, 34\\\hline

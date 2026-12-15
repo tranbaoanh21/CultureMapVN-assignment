@@ -2,16 +2,24 @@
 !include culturemap-style.puml
 left to right direction
 skinparam nodesep 18
-skinparam ranksep 30
+skinparam ranksep 34
 
 actor "Quản trị viên" as Admin
 rectangle "CultureMap VN" {
   usecase "Chỉnh sửa tri thức\nUC-08" as Edit
-  usecase "Lưu thay đổi trên\nbản nháp đã có" as Save
-  usecase "Đổi liên kết tư liệu\ncủa bản nháp" as ChangeSources
+  usecase "Mở bản nháp cùng nội dung,\nphân loại và tư liệu" as OpenDraft
+  usecase "Kiểm tra quyền, trạng thái\nbản nháp và dữ liệu" as Validate
+  usecase "Lưu thay đổi vào bản nháp\nvà ghi nhật ký" as Save
+  usecase "Ghi lý do thay đổi" as Reason
+  usecase "Đổi liên kết, thứ tự\nhoặc chú thích tư liệu" as ChangeSources
+  usecase "Bổ sung tư liệu mới" as AddSource
 }
 
-Admin --> Edit
+Admin -- Edit
+Edit ..> OpenDraft : <<include>>
+Edit ..> Validate : <<include>>
 Edit ..> Save : <<include>>
-ChangeSources ..> Edit : <<extend>>\n[AF-01 · Cần đổi liên kết]
+Edit <.. Reason : <<extend>>\n[Bản sửa của tri thức\nđã công bố]
+Edit <.. ChangeSources : <<extend>>\n[AF-01 · Cần đổi liên kết]
+ChangeSources <.. AddSource : <<extend>>\n[Thiếu tư liệu]\n(AF-01 của UC-07)
 @enduml
